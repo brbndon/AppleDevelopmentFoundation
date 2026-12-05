@@ -20,9 +20,11 @@
     "routing": {
       "procedure": [
         "Read this catalog first and shortlist parent skills by ID, role, and purpose.",
+        "Consult .agents/skills/apple-development-foundation/references/design-motion-glass-routing.md relative to the foundation repository root for relevant installed host feature skills, including swift-glass-onboarding and thinking-orbs; respect their triggers, exclusions and the designated design system.",
         "Resolve sibling skill paths relative to the foundation repository (follow this skill's install symlink); do not use the consumer app cwd.",
         "Read only the shortlisted child SKILL.md files and follow their instructions.",
         "For UI work in a consumer app whose user or project instructions designate a design system, carry the master skill's precedence rule into the shortlist and child handoff; do not substitute foundation tokens for that system.",
+        "Reuse a designated design system workflow and any existing shortlist; do not loop between routers. Shortlisting a host skill does not authorize installing it or adding its package dependency.",
         "Do not imply an audit, repository scan, installer action, or verification run for ordinary task routing.",
         "Use codex-bootstrap when the request is a new consumer iOS or macOS SwiftUI project."
       ],

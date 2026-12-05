@@ -1,6 +1,6 @@
 # Design, motion, and Liquid Glass routing
 
-Foundation-first routing for polish, Liquid Glass, and animation work. Host skills are **depth only** — never installable catalog replacements.
+Feature specialists and foundation-first routing for polish, Liquid Glass, and animation work. Host skills are discovered separately; the foundation installer does not install them.
 
 ## Hard rule
 
@@ -8,14 +8,38 @@ A design system designated by user or project instructions wins over the craft
 defaults and glass procedure here for that app's UI — see the
 [master precedence rule](../SKILL.md#design-system-precedence-ui-work-only).
 
-For new UI, never shortlist host design/motion skills instead of:
+Choose foundation children only when their own triggers match; host specialists
+complement their baselines rather than replacing them:
 
-- `swiftui-tab-navigation` (+ `liquid-glass-chrome.md`)
-- `apple-design-system`
-- `swiftui-component-author`
-- `apple-accessibility-review`
+- `swiftui-tab-navigation` (+ `liquid-glass-chrome.md`): app-level peer destinations, not a page-style onboarding pager.
+- `apple-design-system`: shared reusable tokens and components, not a one-off feature screen.
+- `swiftui-component-author`: a reusable component.
+- `apple-accessibility-review`: the applicable accessibility review workflow.
 
 Always-on craft for feature screens also lives in root `Agents.md` / `AGENTS.md`.
+
+## Feature specialists
+
+After resolving the designated design system, shortlist the matching installed
+specialist and read its `SKILL.md` before implementing the feature. Reuse a
+shortlist already supplied by another router; do not loop between routers.
+
+| Task | Host skill ID | Scope and exclusions |
+| --- | --- | --- |
+| Native SwiftUI iOS welcome, first run, paged onboarding, intro/tutorial, Settings replay | `swift-glass-onboarding` | First-run gating, paging, replay and accessibility mechanics. Template appearance follows the designated system's binding decisions; selection alone does not approve glass content or different margins. Not paywalls, system permission prompts themselves, macOS onboarding, web or Expo. |
+| Indeterminate loading, AI status, ThinkingOrbs integration, replacing an ordinary spinner | `thinking-orbs` | Inspect the existing loader and dependency first; apply only the requested scope. Discovery alone does not add the package, replace every spinner, create a setting or make it a shared standard. Not determinate progress, skeletons, pull-to-refresh, continuously animated widgets, web or Expo. |
+
+For another feature, consult the active host's installed skill descriptions and
+their exclusions; the foundation catalog is not the full host inventory. Read
+only the relevant candidate instructions. If a specialist is missing, report its
+ID and use the project's existing implementation or native defaults where the
+task permits. Do not install a skill or dependency just to complete a shortlist.
+For Expo/React Native, use the Expo foundation router and its feature skills.
+
+Specialist visual values are template defaults, not newly approved system
+decisions. Apply the master precedence rule to reconcile them; ask only when an
+unresolved user decision remains. Keep the specialist's applicable interaction,
+data-preservation and accessibility requirements.
 
 ## Intent matrix
 
@@ -51,12 +75,14 @@ navigation and control appearance, not as a request to decorate the whole app.
 4. **Keep spatial origin** when presentation origin matters; prefer system transitions over multi-second choreography.
 5. **Stop**, or go host-depth: gesture physics (velocity handoff, projection, rubber-banding) → `apple-design`; whole-app opportunity/audit process → `find-animation-opportunities` / `improve-animations` (read-only plans). Do not import glossaries, spring tables, or duration budgets into foundation skills.
 
-## Host depth discovery (IDs only — not catalog entries)
+## Host skill discovery (IDs only — not catalog entries)
 
 These skill IDs are **not** installed by `./Scripts/install-skills.sh` and are not in `manifest.json`. Resolve them through the **active host’s discovery path**, not a hard-coded third-party directory:
 
 | Skill ID | Typical depth role |
 | --- | --- |
+| `swift-glass-onboarding` | Native iOS first-run and replay implementation |
+| `thinking-orbs` | Native SwiftUI indeterminate loading and AI status |
 | `apple-design` | Gesture physics, fluid motion depth |
 | `find-animation-opportunities` | Opportunity map for missing motion |
 | `improve-animations` | Read-only whole-app motion audit plans |
@@ -64,4 +90,4 @@ These skill IDs are **not** installed by `./Scripts/install-skills.sh` and are n
 | `liquid-glass-design` | Liquid Glass API patterns after foundation restraint |
 
 **Codex (supported):** discover under `${CODEX_HOME:-$HOME/.codex}/skills/<skill-id>/` (or invoke `$skill-id` when the host surfaces installed skills).  
-**Other hosts:** use that host’s documented skill root; do not assume `~/.agents/skills` or any path outside the verified Codex contract. If the skill is not discovered, stay on foundation craft and report the missing host skill instead of inventing a path.
+**Other hosts:** use that host’s documented skill root, or a canonical store explicitly configured by the user; do not assume an unconfigured directory. Resolve the selected `SKILL.md` through the host's actual inventory rather than against the consumer app cwd. If the skill is not discovered, report it and stay with the permitted project/native fallback instead of inventing a path.

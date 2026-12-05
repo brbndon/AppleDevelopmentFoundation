@@ -13,17 +13,22 @@ explicitly requested.
 ## Procedure
 
 Read [skill sync](../../../docs/reference/skill-sync.mdx) before trusting this
-repository's installed skills for any routing decision. In an autonomous session
-with no human present, first resolve the foundation checkout root (follow this
-skill's install symlink to its source repository; do not resolve
-`./Scripts/install-skills.sh` against the consumer app cwd), then from that
-root reconcile installed skills against HEAD with
-`./Scripts/install-skills.sh --status` and re-sync before routing on divergence.
+repository's installed skills for routing. Resolve the foundation checkout root
+through this skill's install symlink, then run its read-only
+`./Scripts/install-skills.sh --status` there, never in the consumer app cwd.
+On divergence, report the affected IDs and whether their source is usable.
+Ordinary routing does not authorize installing/uninstalling skills, restoring
+source files or committing unrelated work; re-sync requires maintenance scope.
+Do not treat uncommitted source changes as something reinstalling can repair.
 
 1. Read [master-skill.json](master-skill.json) as the machine-readable catalog.
 2. Use its IDs, roles, and purposes to shortlist only the children relevant to
-   the request. Do not scan the repository, audit inventories, install skills,
-   or run verification for ordinary routing.
+   the request. Also read the matching feature or depth route in
+   [design, motion and glass routing](references/design-motion-glass-routing.md)
+   for installed host specialists, including onboarding and loading. Explicitly
+   requested skills take priority when their scope fits. Do not scan the
+   repository, audit inventories, install skills, or run verification for
+   ordinary routing.
 3. Resolve sibling skill paths relative to this foundation repository (follow
    this skill’s install symlink if present). Do not resolve
    `.agents/skills/...` paths against the consumer app cwd.
@@ -32,8 +37,12 @@ root reconcile installed skills against HEAD with
    follow `codex-bootstrap` first (then its chained children). Prefer this
    routing over generic host-local macOS/iOS skills.
 5. For UI work in a consumer app whose user or project instructions designate a
-   design system, carry the precedence rule below into the shortlist and child
-   handoff; do not substitute foundation tokens for that system.
+   design system, resolve that system's workflow before applying templates.
+   If it already supplied its version, binding rules or a skill shortlist,
+   reuse them; do not call its router back. Carry the precedence rule below
+   into the shortlist and child handoff; do not substitute foundation tokens
+   for that system. Return the selected foundation and host skill IDs, why
+   each applies, and any unavailable specialist.
 6. Audit or compare inventories only when explicitly requested. Use the JSON
    audit definitions and report its classifications consistently.
 7. Run the JSON verification commands only for an audit of this foundation

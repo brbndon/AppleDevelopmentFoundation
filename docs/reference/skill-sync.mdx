@@ -52,6 +52,11 @@ created links always use the physical path, so this only affects hand-made links
 
 When the status check reports divergence, re-sync in two steps, never by force:
 
+This is a maintenance workflow requiring user/task authorization. Ordinary
+consumer routing performs the read-only status check and reports divergence;
+it does not authorize these installer mutations or restoring/committing source
+changes in another workspace.
+
 1. Uninstall the recorded installer-owned links with `./Scripts/install-skills.sh --uninstall`. This removes only links whose target still matches the recorded installer state and never touches unrelated paths.
 2. Reinstall from the current checkout with `./Scripts/install-skills.sh`.
 
