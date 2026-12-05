@@ -17,8 +17,9 @@ Agent-facing playbook (install, routing, MCP, verification): Blume site under `d
 
 ## Skill routing
 
-For new-chat Apple-platform skill selection and explicitly requested foundation
-audits, use [`apple-development-foundation`](.agents/skills/apple-development-foundation/SKILL.md).
+For new-chat Apple-platform skill selection, UI work in an owned app with a
+designated design system, and explicitly requested foundation audits, use
+[`apple-development-foundation`](.agents/skills/apple-development-foundation/SKILL.md).
 It reads [`master-skill.json`](.agents/skills/apple-development-foundation/master-skill.json)
 to shortlist relevant child skills before reading their instructions. Explicit
 invocation is required; ordinary routing does not imply an audit, repository
@@ -37,6 +38,7 @@ All SwiftUI components must support Dynamic Type, VoiceOver, keyboard access, co
 
 - For any SwiftUI UI (including feature screens, not only shared components): keep content opaque; reserve glass for system navigation chrome; ~44×44 pt targets on iOS/touch platforms (platform-native sizing on macOS); system text styles (no Ultralight/Thin for UI); selective accent; frequency-gated motion (no animation on high-frequency or keyboard paths). Defer deep gesture physics to host-local motion skills.
 - For Liquid Glass requests, interpret “Liquid Glass” as adopting the OS-owned navigation/control appearance: use native `TabView`, navigation bars, toolbars, and sheets; never imitate system chrome with custom materials or safe-area bars. Use custom `glassEffect` only for a navigation-plane control the system cannot express, with a `GlassEffectContainer` when multiple glass elements must coordinate, and preserve accessibility plus older-OS fallback behavior.
+- When user or project instructions designate a design system for an app's UI, its binding decisions take precedence over the craft defaults above and the neutral token layer for that app; see the [master skill's precedence rule](.agents/skills/apple-development-foundation/SKILL.md#design-system-precedence-ui-work-only). Accessibility, privacy, security, and verification remain a floor. Do not vendor or edit an externally owned design system.
 
 ## Verification
 

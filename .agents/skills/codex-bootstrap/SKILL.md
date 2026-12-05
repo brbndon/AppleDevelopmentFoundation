@@ -5,7 +5,7 @@ description: Use when bootstrapping a new iOS or macOS SwiftUI project or major 
 
 # Codex bootstrap
 
-Bootstrap a **consumer app or package** in the active workspace using sibling skills from this repo. Do not add code to AppleDevelopmentFoundation's `archive/Sources/` unless the user explicitly requests package work.
+Bootstrap a **consumer app or package** in the active workspace using sibling skills from this repo. Do not add code to AppleDevelopmentFoundation's `archive/Sources/` unless the user explicitly requests package work. Honor the [design-system precedence rule](../apple-development-foundation/SKILL.md#design-system-precedence-ui-work-only) for UI work in the consumer app.
 
 ## Step 1 — Intake
 
@@ -15,7 +15,7 @@ Confirm before writing files:
 - Target platforms (iOS, macOS, or both) and minimum OS versions
 - SwiftUI app vs Swift Package vs mixed (app + local packages)
 - Primary peer destinations and whether the app needs tabs, a sidebar, or no persistent navigation yet
-- Existing design system to reuse, or need for a minimal neutral token/component layer
+- Whether user or project instructions designate a design system for the app's UI; if so, locate its adoption instructions and binding decisions, and do not create a parallel token layer. Otherwise, decide on a minimal neutral token/component layer
 - Auth, persistence, networking, or entitlements constraints (app-owned; not prescribed here)
 - Planning-only vs implementation request
 
@@ -73,7 +73,7 @@ Apply skills in this order; skip steps that do not apply:
 
 1. **`apple-platform-planner`** — scope the feature set and platform split when the request is broad
 2. **`swiftui-tab-navigation`** — when the app has multiple persistent peer destinations
-3. **`apple-design-system`** — semantic tokens, neutral defaults, appearance/contrast/motion
+3. **`apple-design-system`** — semantic tokens, neutral defaults, appearance/contrast/motion. If user or project instructions designate a design system, follow its adoption instructions and its guidance for open questions and gaps first; use this skill only for app-local gaps it does not cover, without inventing shared patterns. Do not create a parallel shared layer or edit the designated system from here
 4. **`swiftui-component-author`** — reusable components built on the design system
 5. **`ios-macos-platform-adaptation`** — when iOS and macOS behavior diverges
 6. **`swift-concurrency-review`** — after async/actor code exists
@@ -144,6 +144,7 @@ Output:
 - Initial project structure and key files created in the consumer workspace
 - Whether consumer `AGENTS.md` was created, preserved, or left as a proposed merge
 - Which skills were applied and which to invoke next
+- Whether a designated design system was followed (and its required report, if any) or a neutral local layer was used
 - Verification results or blocker from the authorized capability ladder, including
   project/workspace, scheme, configuration, exact simulator/device, tools/commands,
   and residual risk

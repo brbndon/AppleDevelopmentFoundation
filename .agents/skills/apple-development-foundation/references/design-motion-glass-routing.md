@@ -4,6 +4,10 @@ Foundation-first routing for polish, Liquid Glass, and animation work. Host skil
 
 ## Hard rule
 
+A design system designated by user or project instructions wins over the craft
+defaults and glass procedure here for that app's UI — see the
+[master precedence rule](../SKILL.md#design-system-precedence-ui-work-only).
+
 For new UI, never shortlist host design/motion skills instead of:
 
 - `swiftui-tab-navigation` (+ `liquid-glass-chrome.md`)

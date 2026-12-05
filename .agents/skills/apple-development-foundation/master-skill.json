@@ -8,7 +8,7 @@
   "skill_id": "apple-development-foundation",
   "name": "Apple Development Foundation master",
   "kind": "master",
-  "description": "Global entry-point catalog for Apple Development Foundation: bootstrap new iOS/macOS SwiftUI apps via codex-bootstrap, route Apple-platform work to child skills, and run foundation audits only when explicitly requested.",
+  "description": "Global entry-point catalog for Apple Development Foundation: bootstrap new iOS/macOS SwiftUI apps via codex-bootstrap, route Apple-platform work to child skills, surface design-system precedence for UI work in owned apps, and run foundation audits only when explicitly requested.",
   "source": {
     "repository_root": ".",
     "agent_guidance": "AGENTS.md",
@@ -25,6 +25,7 @@
       "Read this catalog first and shortlist parent skills by ID, role, and purpose.",
       "Resolve sibling skill paths relative to the foundation repository (follow this skill's install symlink); do not use the consumer app cwd.",
       "Read only the shortlisted child SKILL.md files and follow their instructions.",
+      "For UI work in a consumer app whose user or project instructions designate a design system, carry the master skill's precedence rule into the shortlist and child handoff; do not substitute foundation tokens for that system.",
       "Do not imply an audit, repository scan, installer action, or verification run for ordinary task routing.",
       "Use codex-bootstrap when the request is a new consumer iOS or macOS SwiftUI project."
     ],

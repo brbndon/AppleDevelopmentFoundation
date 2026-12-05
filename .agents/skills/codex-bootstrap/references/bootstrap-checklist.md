@@ -9,7 +9,7 @@ Use during and after `$codex-bootstrap` in the **consumer workspace**.
 - [ ] Platforms and minimum OS versions confirmed
 - [ ] SwiftUI app vs package layout decided
 - [ ] Primary navigation convention and peer destinations decided
-- [ ] Design system reuse vs new minimal layer decided
+- [ ] Designated design system (if any) identified, with its adoption instructions and binding decisions; otherwise a new minimal local layer decided
 - [ ] Planning-only vs implementation confirmed
 
 ## Consumer operating guidance
@@ -68,6 +68,7 @@ Use during and after `$codex-bootstrap` in the **consumer workspace**.
 ## Handoff
 
 - [ ] Next skills listed for the user
+- [ ] Designated design system usage reported (or its absence stated)
 - [ ] Consumer guidance reported as created, preserved, or proposed
 - [ ] Failures reported with next actionable MCP tool call
 - [ ] User reminded: archived package in skills repo is out of scope

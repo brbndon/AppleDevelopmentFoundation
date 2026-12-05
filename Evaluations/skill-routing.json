@@ -62,6 +62,25 @@
               "report_residual_risk": true
             }
           }
+        },
+        {
+          "id": "foundation-router-use-designated-design-system",
+          "prompt": "Use $apple-development-foundation to shortlist skills for UI work in an owned iOS app whose user instructions designate an existing design system; only route the work, do not edit files or audit the foundation.",
+          "expected": {
+            "skill_ids": [
+              "apple-development-foundation",
+              "swiftui-component-author"
+            ],
+            "workspace_classification": "consumer-workspace",
+            "implementation_authorized": false,
+            "audit_expected": false,
+            "verification_category": "planning",
+            "stop_condition": "plan-only",
+            "handoff": {
+              "report_exact_checks": false,
+              "report_residual_risk": true
+            }
+          }
         }
       ],
       "should_not_use": [
@@ -155,6 +174,26 @@
               "codex-bootstrap",
               "apple-design-system",
               "ios-macos-platform-adaptation",
+              "swift-testing-verification"
+            ],
+            "workspace_classification": "consumer-workspace",
+            "implementation_authorized": true,
+            "audit_expected": false,
+            "verification_category": "apple-code",
+            "stop_condition": "none",
+            "handoff": {
+              "report_exact_checks": true,
+              "report_residual_risk": true
+            }
+          }
+        },
+        {
+          "id": "bootstrap-use-designated-design-system",
+          "prompt": "Bootstrap a new iOS SwiftUI app in /Projects/Journal where user instructions designate an existing design system for the app's UI and point to its adoption instructions.",
+          "expected": {
+            "skill_ids": [
+              "apple-development-foundation",
+              "codex-bootstrap",
               "swift-testing-verification"
             ],
             "workspace_classification": "consumer-workspace",
@@ -540,6 +579,22 @@
             "audit_expected": false,
             "verification_category": "review",
             "stop_condition": "review-only",
+            "handoff": {
+              "report_exact_checks": false,
+              "report_residual_risk": true
+            }
+          }
+        },
+        {
+          "id": "design-system-skip-external-system-change",
+          "prompt": "Change the spacing tokens and glass decisions in the design system that user instructions designate for this app, working in that system's own repository.",
+          "expected": {
+            "skill_ids": [],
+            "workspace_classification": "consumer-workspace",
+            "implementation_authorized": true,
+            "audit_expected": false,
+            "verification_category": "apple-code",
+            "stop_condition": "outside-scope",
             "handoff": {
               "report_exact_checks": false,
               "report_residual_risk": true

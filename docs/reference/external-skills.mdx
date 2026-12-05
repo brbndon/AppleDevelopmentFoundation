@@ -20,6 +20,16 @@ Install the skill in the agent host per upstream docs; do not vendor it into thi
 
 Recipe: [Task recipes — App Store screenshots](/workflow/task-recipes#app-store-marketing-screenshots).
 
+## User-designated design systems
+
+User or project instructions may designate a design system for an owned app's UI.
+Treat it as external unless this repository has explicitly vendored it by
+decision. Foundation skills follow its binding decisions for that app's UI and
+its adoption instructions; they do not copy its values or edit its repository.
+Open questions and unapproved proposals in that system are not binding. See the
+precedence rule in `$apple-development-foundation`. No skill name, path, or
+identity details are prescribed here — the active instructions identify it.
+
 ## Host / platform skills
 
 Agents may also have host-provided skills (for example a global `xcodebuildmcp` skill). Prefer:

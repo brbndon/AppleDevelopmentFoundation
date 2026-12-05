@@ -26,7 +26,7 @@ skill is already selected.
 
 1. `$apple-platform-planner` — broad multi-feature or multi-platform scope
 2. `$swiftui-tab-navigation` — multiple persistent peer destinations
-3. `$apple-design-system` — tokens, appearance, contrast, motion
+3. `$apple-design-system` — tokens, appearance, contrast, motion; if instructions designate a design system, follow its adoption guidance first and use this only for app-local gaps
 4. `$swiftui-component-author` — reusable components on that system
 5. `$ios-macos-platform-adaptation` — when platforms diverge
 6. `$swift-concurrency-review` — after async/actor code exists
@@ -49,7 +49,7 @@ Extraction of proven app code → `$reusable-code-extractor` into the **consumer
 - Native primary navigation only when the user listed multiple peer destinations
 - Platform-appropriate layout (Xcode project or SPM + app target)
 - Stub feature areas — no invented business domain unless the user supplied it
-- Design system lives in the **consumer** repo if needed
+- Design system: follow a designated system's adoption instructions first; otherwise a minimal neutral layer lives in the **consumer** repo if needed
 - Do not copy or rebuild modules from this repo’s `archive/Sources/`
 
 ## Verification (XcodeBuildMCP)

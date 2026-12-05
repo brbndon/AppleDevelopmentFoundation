@@ -10,6 +10,7 @@ description: How to shortlist foundation skills with apple-development-foundatio
 Use the master skill when:
 
 - A **new chat** needs a curated shortlist for an Apple-platform task
+- UI work in an owned app has a **designated design system** whose binding decisions must win over foundation defaults
 - The user asks for a **foundation audit** or inventory comparison
 
 Do **not** treat it as proof of automatic activation, a replacement for child skill instructions, or an implied repository scan.
@@ -19,8 +20,9 @@ Do **not** treat it as proof of automatic activation, a replacement for child sk
 1. Read `.agents/skills/apple-development-foundation/master-skill.json` (machine-readable catalog).
 2. Shortlist only children relevant to the request (IDs, roles, purposes in the JSON).
 3. Read only those children’s `SKILL.md` files and follow their workflows.
-4. For a new consumer project, use `$codex-bootstrap` after routing.
-5. Run foundation verification commands from the JSON **only** for an explicit audit of this repository or its installer.
+4. For UI work with a designated design system, carry the master skill's precedence rule into the shortlist.
+5. For a new consumer project, use `$codex-bootstrap` after routing.
+6. Run foundation verification commands from the JSON **only** for an explicit audit of this repository or its installer.
 
 :::warning
 Ordinary routing does **not** mean: install skills, scan the whole repo, run `./Scripts/verify-skills.sh`, or audit inventories. Those require an explicit user request.

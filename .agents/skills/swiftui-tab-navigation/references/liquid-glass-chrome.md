@@ -21,6 +21,7 @@ platform's layer hierarchy:
 
 ## Do
 
+- A designated design system's binding decisions, including an app's choice to put glass on data, win over the defaults here; see the [master precedence rule](../../../apple-development-foundation/SKILL.md#design-system-precedence-ui-work-only).
 - Put glass on the **navigation / control** layer only.
 - Prefer **system** materials and containers; let the OS adopt Liquid Glass without imitation.
 - Default material: **Regular**. Use **Clear** only over media, with dimming and bold/legible foreground.
