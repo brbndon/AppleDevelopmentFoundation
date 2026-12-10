@@ -14,12 +14,20 @@ assert_missing() { [[ ! -e "$1" && ! -L "$1" ]] || fail "expected no path: $1"; 
 home="$scratch/Codex Home With Spaces"
 skills="$home/skills"
 
+expected_total="$(python3 - "$root/.agents/skills/manifest.json" <<'PY'
+import json
+import sys
+
+print(sum(1 for skill in json.load(open(sys.argv[1], encoding="utf-8"))["skills"] if skill.get("installable")))
+PY
+)"
+
 CODEX_HOME="$home" "$installer" >"$scratch/fresh-output.txt"
 fresh_output="$(cat "$scratch/fresh-output.txt")"
 assert_link "$skills/apple-platform-planner"
 assert_link "$skills/swiftui-tab-navigation"
 assert_exists "$skills/.apple-development-foundation-links"
-[[ "$fresh_output" == *'Installed 17 skills to '* ]] \
+[[ "$fresh_output" == *"Installed $expected_total skills to "* ]] \
   || fail "fresh install did not report installed count"
 [[ "$fresh_output" == *'Next: in Codex, invoke $apple-development-foundation'* ]] \
   || fail "fresh install did not report next steps"
@@ -51,7 +59,7 @@ assert_link "$conflict_home/skills/swift-concurrency-review"
 dry_home="$scratch/dry run"
 dry_output="$(CODEX_HOME="$dry_home" "$installer" --dry-run)"
 assert_missing "$dry_home"
-[[ "$dry_output" != *'Installed 17 skills to '* ]] \
+[[ "$dry_output" != *"Installed $expected_total skills to "* ]] \
   || fail "dry run incorrectly reported installed count"
 
 unrelated="$skills/unrelated-file"

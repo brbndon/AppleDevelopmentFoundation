@@ -19,3 +19,12 @@ __pycache__/
 
 # Local TinyFish research outputs (not product guidance)
 tinyfish-results/
+
+# Secrets / local credentials (never commit)
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+.npmrc
