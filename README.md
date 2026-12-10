@@ -16,12 +16,12 @@ cd AppleDevelopmentFoundation
 ./Scripts/install-skills.sh
 ```
 
-That symlinks 17 skills into `${CODEX_HOME:-$HOME/.codex}/skills`. Then open Codex and invoke `$apple-development-foundation`. Ask it to bootstrap a new app, add error states, or improve tab navigation, and it shortlists the right skills from there. `docs/quickstart.mdx` walks through the full path including XcodeBuildMCP setup.
+That symlinks 16 skills into `${CODEX_HOME:-$HOME/.codex}/skills`. Then open Codex and invoke `$apple-development-foundation`. Ask it to bootstrap a new app, add error states, or improve tab navigation, and it shortlists the right skills from there. `docs/quickstart.mdx` walks through the full path including XcodeBuildMCP setup.
 
 ## What it covers
 
 - starting out: `apple-development-foundation` (routes every request), `codex-bootstrap` (new app from scratch)
-- app UI: `swiftui-tab-navigation`, `swiftui-component-author`, `apple-design-system`, `apple-error-states`, `apple-app-marketing-site`, `ios-macos-platform-adaptation`
+- app UI: `swiftui-tab-navigation`, `swiftui-component-author`, `apple-design-system`, `apple-error-states`, `ios-macos-platform-adaptation`
 - code structure: `apple-platform-planner`, `swift-package-module-author`, `reusable-code-extractor`
 - reviews before shipping: `swift-concurrency-review`, `apple-accessibility-review`, `apple-security-privacy-review`, `swift-testing-verification`, `maestro-apple-app-testing`
 - repo upkeep: `codex-skill-maintainer`

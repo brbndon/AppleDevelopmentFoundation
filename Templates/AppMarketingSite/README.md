@@ -15,14 +15,10 @@ This pack documents the polish language proven on consumer apps (light-first, mo
 | [CHECKLIST.md](./CHECKLIST.md) | Ship checklist (a11y, perf, Vercel, content) |
 | [TOKEN_REFERENCE.css](./TOKEN_REFERENCE.css) | Copy-paste `@theme` starter |
 
-Agent workflow skill (for Codex and other hosts that load foundation skills):
-
-`.agents/skills/apple-app-marketing-site/`
-
 ## Quick start (new product)
 
 1. Scaffold Astro + Tailwind v4 in the consumer app’s `web/` directory (or copy a prior app’s `web/` tree and strip product copy).
-2. Drop in layout/components from the skill structure guide.
+2. Drop in layout/components from [STRUCTURE.md](./STRUCTURE.md).
 3. Paste `TOKEN_REFERENCE.css` into `src/styles/global.css` and adjust tokens.
 4. Walk [RETHEME.md](./RETHEME.md).
 5. Fill homepage + legal/help content.
@@ -38,6 +34,5 @@ Agent workflow skill (for Codex and other hosts that load foundation skills):
 
 ## Related foundation skills
 
-- `$apple-app-marketing-site` — agent playbook for build/polish/retheme
 - `$app-store-screenshots` — App Store screenshot sets (external)
 - `$apple-design-system` — **native** app design tokens (SwiftUI), not the website
